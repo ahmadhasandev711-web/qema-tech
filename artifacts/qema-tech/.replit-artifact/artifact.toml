@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Qema Tech Agency"
+version = "1.0.0"
+id = "artifacts/qema-tech"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21637
+
+[services.development]
+run = "pnpm --filter @workspace/qema-tech run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/qema-tech", "run", "build" ]
+publicDir = "artifacts/qema-tech/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21637"
+BASE_PATH = "/"
